@@ -1,6 +1,14 @@
 import { useState } from 'react'
 
 const GITHUB_PROFILE = 'https://github.com/cterry009'
+const CONTACT_EMAIL = 'c.terry009@gmail.com'
+const IEEE_PAPER_URL = 'https://doi.org/10.1109/CCAC64704.2025.11259181'
+
+const CREDENTIALS = [
+  { label: 'Formación', value: 'Física · Universidad Nacional de Colombia (4.2 / 5.0)' },
+  { label: 'Investigación', value: 'Ponente IEEE CCAC 2025 · DESYNC Lab (UNAL Bogotá)' },
+  { label: 'Cursos clave', value: 'Optimización y Control (5.0) · Electrónica Digital (4.7) · HPC' },
+]
 
 const CATEGORIES = [
   { id: 'all', label: 'Todos' },
@@ -182,7 +190,7 @@ function App() {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5 text-sm font-mono text-slate-100">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
-            <span>cterry009</span>
+            <span>Cristian Peña · cterry009</span>
           </a>
           <nav className="flex items-center gap-6 text-sm text-slate-300">
             <a href="#proyectos" className="hover:text-white transition-colors">
@@ -209,15 +217,15 @@ function App() {
       <main className="max-w-6xl mx-auto px-5">
         <section className="py-20 md:py-28 border-b border-slate-800/70">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-4">
-            Software Engineering · Multi-Agent Systems · Applied ML
+            Cristian Esteban Peña Velandia · Física UNAL (4.2 / 5.0) · Software &amp; IA
           </p>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]">
-            Ingeniería de software, sistemas de agentes e infraestructura local-first.
+            Ingeniería de software, sistemas multi-agente e infraestructura local-first.
           </h1>
           <p className="mt-6 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Portafolio técnico de desarrollo de producto, orquestación de modelos LLM con verificación
-            determinista y pipelines reproducibles de machine learning. Repositorios públicos y
-            sistemas privados documentados desde la arquitectura hasta sus resultados.
+            Base sólida en Física Computacional en la Universidad Nacional de Colombia y ponente
+            publicado en IEEE CCAC 2025, aplicada a desarrollo full-stack, orquestación de modelos
+            LLM con verificación determinista y pipelines reproducibles de machine learning.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -369,6 +377,20 @@ function App() {
               </div>
             ))}
           </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {CREDENTIALS.map((cred) => (
+              <div
+                key={cred.label}
+                className="rounded-xl border border-slate-800/80 bg-[#0c1017] px-5 py-4"
+              >
+                <div className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+                  {cred.label}
+                </div>
+                <div className="mt-1 text-sm text-slate-200">{cred.value}</div>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="contacto" className="py-16 md:py-20">
@@ -381,8 +403,14 @@ function App() {
                 ¿Colaboramos en producto, IA o ingeniería?
               </h2>
               <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                Deja tu correo para recibir respuesta directa o revisa el código fuente y las
-                fichas técnicas en{' '}
+                Escríbeme a{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-emerald-300 underline underline-offset-4"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                , revisa el código en{' '}
                 <a
                   href={GITHUB_PROFILE}
                   target="_blank"
@@ -390,6 +418,15 @@ function App() {
                   className="text-emerald-300 underline underline-offset-4"
                 >
                   github.com/cterry009
+                </a>{' '}
+                o consulta mi{' '}
+                <a
+                  href={IEEE_PAPER_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-emerald-300 underline underline-offset-4"
+                >
+                  publicación IEEE CCAC 2025
                 </a>
                 .
               </p>
@@ -429,7 +466,7 @@ function App() {
       </main>
 
       <footer className="border-t border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500">
-        cterry009 · Portafolio de Ingeniería de Software &amp; Sistemas de IA
+        Cristian Esteban Peña Velandia (cterry009) · Ingeniería de Software &amp; Sistemas de IA
       </footer>
     </div>
   )
