@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mi-landing — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#191919; --surface:#222222; --surface-alt:#262626; --border:#303030; --ink:rgba(255,255,255,0.93); --ink-sec:#c2c2c2; --ink-muted:#959595; --link:#6aabf1; --accent:#d97757; --code-bg:rgba(255,255,255,0.075); --ok:#6cc992; --body-weight:360; }
+      html[data-theme='light'] { --bg:#faf9f6; --surface:#ffffff; --surface-alt:#f3f1ec; --border:#e0ddd4; --ink:rgba(20,22,26,0.93); --ink-sec:#444954; --ink-muted:#6c727f; --link:#1f6feb; --accent:#c85d3b; --code-bg:rgba(20,22,26,0.06); --ok:#1b7f46; --body-weight:400; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:15px; font-weight:var(--body-weight); line-height:1.4; }
+      .page-wrap { width:100%; padding:2.2rem clamp(1.25rem,8vw,4cm) 4rem; }
+      .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; padding-bottom:1rem; margin-bottom:1.8rem; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--ink-sec); }
+      .topbar a { color:var(--link); text-decoration:none; }
+      .topbar-actions { display:flex; align-items:center; gap:0.75rem; }
+      .pill { padding:0.18rem 0.6rem; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--accent); font-family:Consolas,monospace; font-size:12px; }
+      .theme-btn { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--ink-sec); font-family:Consolas,monospace; font-size:12px; padding:0.25rem 0.65rem; border-radius:6px; }
+      .eyebrow { margin:0 0 0.4rem; color:var(--accent); font-family:Consolas,monospace; font-size:12.5px; }
+      h1,h2,h3 { font-weight:600; line-height:1.3; margin:1.6rem 0 0.6rem; }
+      h1 { font-size:28px; margin-top:0; } h2 { font-size:22px; padding-bottom:0.35rem; border-bottom:1px solid var(--border); } h3 { font-size:18px; }
+      p { margin:0 0 0.75em; text-align:justify; hyphens:auto; }
+      code { font-family:Consolas,monospace; font-size:13.5px; background:var(--code-bg); padding:0.08rem 0.32rem; border-radius:4px; }
+      pre { margin:0.9rem 0; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow-x:auto; font-family:Consolas,monospace; font-size:13.5px; line-height:1.5; }
+      pre code { background:none; padding:0; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:0.85rem; margin-top:1.2rem; }
+      .meta-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.8rem 0.95rem; }
+      .meta-label { font-size:12px; color:var(--ink-muted); font-family:Consolas,monospace; margin-bottom:0.2rem; }
+      .meta-value { font-size:16px; font-weight:600; }
+      figure.diagram { margin:1.2rem 0; padding:1rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+      figure.diagram svg { width:100%; height:auto; display:block; }
+      figcaption { margin-top:0.65rem; font-size:13px; color:var(--ink-muted); text-align:center; }
+      table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--border); font-size:13.5px; margin:0.9rem 0; }
+      th,td { padding:0.55rem 0.7rem; border-bottom:1px solid var(--border); text-align:left; }
+      th { background:var(--surface-alt); font-family:Consolas,monospace; font-size:12.5px; }
+      footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); font-size:13px; color:var(--ink-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <a href="/">← Volver al portafolio (cterry009)</a>
+        <div class="topbar-actions">
+          <span class="pill">cterry009/mi-landing</span>
+          <button class="theme-btn" type="button" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')">Alternar claro/oscuro</button>
+        </div>
+      </nav>
+      <header>
+        <p class="eyebrow">FICHA TÉCNICA · PORTAFOLIO WEB · FASE 5</p>
+        <h1>mi-landing</h1>
+        <p>Landing page personal full-stack para el portafolio de ingeniería de software y ciencia de datos (<code>cterry009</code>), construida con Vite + React + Tailwind en frontend y Express en backend, con fichas HTML auto-contenidas en <code>frontend/public/fichas/</code>.</p>
+        <div class="meta-grid">
+          <div class="meta-card"><div class="meta-label">FRONTEND</div><div class="meta-value">Vite + React + Tailwind</div></div>
+          <div class="meta-card"><div class="meta-label">BACKEND</div><div class="meta-value">Express (:3001)</div></div>
+          <div class="meta-card"><div class="meta-label">VERIFICACIÓN</div><div class="meta-value">node --test + ESLint + Build</div></div>
+          <div class="meta-card"><div class="meta-label">PUBLICACIÓN</div><div class="meta-value">GitHub Pages (modo demo)</div></div>
+        </div>
+      </header>
+      <section>
+        <h2>1. Introducción y marco teórico</h2>
+        <p>El sitio concentra la presentación profesional orientada a ingeniería de software/ML y sirve además como repositorio de fichas técnicas estáticas bajo <code>frontend/public/fichas/</code>, manteniendo separación limpia entre interfaz pública y endpoints de contacto.</p>
+      </section>
+      <section>
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p>En desarrollo, Vite escucha en el puerto <code>5173</code> y redirige las llamadas <code>/api</code> hacia Express (<code>3001</code>). En GitHub Pages el formulario opera en modo demo validando campos localmente.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 860 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de mi-landing">
+            <rect x="0" y="0" width="860" height="175" rx="10" fill="#1e1e1e" />
+            <rect x="28" y="40" width="245" height="92" rx="8" fill="#262626" stroke="#6aabf1" />
+            <text x="44" y="68" fill="#6aabf1" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">Frontend (Vite + React)</text>
+            <text x="44" y="92" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">Tailwind + public/fichas/</text>
+            <text x="44" y="112" fill="#959595" font-family="Consolas, monospace" font-size="11">proxy /api → :3001</text>
+            <line x1="273" y1="86" x2="316" y2="86" stroke="#d97757" stroke-width="2" />
+            <rect x="318" y="40" width="245" height="92" rx="8" fill="#262626" stroke="#d97757" />
+            <text x="334" y="68" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">Backend Express</text>
+            <text x="334" y="92" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">GET /api/health</text>
+            <text x="334" y="112" fill="#959595" font-family="Consolas, monospace" font-size="11">POST /api/contact</text>
+            <line x1="563" y1="86" x2="606" y2="86" stroke="#d97757" stroke-width="2" />
+            <rect x="608" y="40" width="224" height="92" rx="8" fill="#262626" stroke="#6cc992" />
+            <text x="624" y="68" fill="#6cc992" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">CI &amp; Pages</text>
+            <text x="624" y="92" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">node --test + lint + build</text>
+            <text x="624" y="112" fill="#959595" font-family="Consolas, monospace" font-size="11">cterry009.github.io</text>
+          </svg>
+          <figcaption>Arquitectura frontend/backend y pipeline de publicación estática.</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>3. Contratos de API, pruebas y ejecución</h2>
+        <table>
+          <thead><tr><th>Método</th><th>Ruta</th><th>Respuesta verificada</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td><code>/api/health</code></td><td><code>{"status": "ok"}</code></td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/contact</code></td><td><code>201 {"received": true}</code> si email válido, <code>400</code> si no</td></tr>
+          </tbody>
+        </table>
+        <pre><code>cd backend &amp;&amp; npm test
+cd frontend &amp;&amp; npm run lint &amp;&amp; npm run build</code></pre>
+      </section>
+      <footer><span>Cristian Esteban Peña Velandia · Directriz Fase 5</span><span>Fuente: <code>mi-landing/README.md</code></span></footer>
+    </div>
+  </body>
+</html>

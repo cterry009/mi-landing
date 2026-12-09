@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>time-series-forecasting — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#191919; --surface:#222222; --surface-alt:#262626; --border:#303030; --ink:rgba(255,255,255,0.93); --ink-sec:#c2c2c2; --ink-muted:#959595; --link:#6aabf1; --accent:#d97757; --code-bg:rgba(255,255,255,0.075); --ok:#6cc992; --body-weight:360; }
+      html[data-theme='light'] { --bg:#faf9f6; --surface:#ffffff; --surface-alt:#f3f1ec; --border:#e0ddd4; --ink:rgba(20,22,26,0.93); --ink-sec:#444954; --ink-muted:#6c727f; --link:#1f6feb; --accent:#c85d3b; --code-bg:rgba(20,22,26,0.06); --ok:#1b7f46; --body-weight:400; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:15px; font-weight:var(--body-weight); line-height:1.4; }
+      .page-wrap { width:100%; padding:2.2rem clamp(1.25rem,8vw,4cm) 4rem; }
+      .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; padding-bottom:1rem; margin-bottom:1.8rem; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--ink-sec); }
+      .topbar a { color:var(--link); text-decoration:none; }
+      .topbar-actions { display:flex; align-items:center; gap:0.75rem; }
+      .pill { padding:0.18rem 0.6rem; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--accent); font-family:Consolas,monospace; font-size:12px; }
+      .theme-btn { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--ink-sec); font-family:Consolas,monospace; font-size:12px; padding:0.25rem 0.65rem; border-radius:6px; }
+      .eyebrow { margin:0 0 0.4rem; color:var(--accent); font-family:Consolas,monospace; font-size:12.5px; }
+      h1,h2,h3 { font-weight:600; line-height:1.3; margin:1.6rem 0 0.6rem; }
+      h1 { font-size:28px; margin-top:0; } h2 { font-size:22px; padding-bottom:0.35rem; border-bottom:1px solid var(--border); } h3 { font-size:18px; }
+      p { margin:0 0 0.75em; text-align:justify; hyphens:auto; }
+      code { font-family:Consolas,monospace; font-size:13.5px; background:var(--code-bg); padding:0.08rem 0.32rem; border-radius:4px; }
+      pre { margin:0.9rem 0; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow-x:auto; font-family:Consolas,monospace; font-size:13.5px; line-height:1.5; }
+      pre code { background:none; padding:0; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:0.85rem; margin-top:1.2rem; }
+      .meta-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.8rem 0.95rem; }
+      .meta-label { font-size:12px; color:var(--ink-muted); font-family:Consolas,monospace; margin-bottom:0.2rem; }
+      .meta-value { font-size:16px; font-weight:600; }
+      figure.diagram { margin:1.2rem 0; padding:1rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+      figure.diagram svg { width:100%; height:auto; display:block; }
+      figcaption { margin-top:0.65rem; font-size:13px; color:var(--ink-muted); text-align:center; }
+      table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--border); font-size:13.5px; margin:0.9rem 0; }
+      th,td { padding:0.55rem 0.7rem; border-bottom:1px solid var(--border); text-align:left; }
+      th { background:var(--surface-alt); font-family:Consolas,monospace; font-size:12.5px; }
+      td.num { font-family:Consolas,monospace; text-align:right; }
+      footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); font-size:13px; color:var(--ink-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <a href="/">← Volver al portafolio (cterry009)</a>
+        <div class="topbar-actions">
+          <span class="pill">cterry009/time-series-forecasting</span>
+          <button class="theme-btn" type="button" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')">Alternar claro/oscuro</button>
+        </div>
+      </nav>
+      <header>
+        <p class="eyebrow">FICHA TÉCNICA · PORTAFOLIO ML · FASE 5</p>
+        <h1>time-series-forecasting</h1>
+        <p>Comparación rigurosa sin fuga temporal entre <strong>SARIMA</strong>, <strong>Prophet</strong> y un baseline naive estacional sobre Air Passengers (1949–1960), con split cronológico de 29 meses y validación <em>walk-forward</em> a 6 pasos.</p>
+        <div class="meta-grid">
+          <div class="meta-card"><div class="meta-label">SERIE</div><div class="meta-value">Air Passengers (mensual)</div></div>
+          <div class="meta-card"><div class="meta-label">GANADOR</div><div class="meta-value">SARIMA (1,1,0)(0,1,0,12)</div></div>
+          <div class="meta-card"><div class="meta-label">MAPE HOLDOUT</div><div class="meta-value">6.13% (vs 7.72% Prophet)</div></div>
+          <div class="meta-card"><div class="meta-label">TEST ADF INICIAL</div><div class="meta-value">p = 0.99 (no estacionaria)</div></div>
+        </div>
+      </header>
+      <section>
+        <h2>1. Introducción y marco teórico</h2>
+        <p>En pronóstico temporal, mezclar pasado y futuro mediante validación aleatoria invalida la evaluación. Aquí se respeta estrictamente el orden temporal: las últimas <code>29</code> observaciones (~20%) quedan reservadas como test final, y para medir degradación por distancia se aplica validación <em>walk-forward</em> con ventana expansiva (60% inicial, 6 pasos adelante).</p>
+      </section>
+      <section>
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p><code>src/data_processing.py</code> ejecuta la prueba ADF y el split cronológico; <code>src/models.py</code> entrena SARIMA (<code>pmdarima.auto_arima</code>), Prophet y el baseline naive; y <code>src/evaluate.py</code> calcula métricas y gráficas.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 880 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de time-series-forecasting">
+            <rect x="0" y="0" width="880" height="180" rx="10" fill="#1e1e1e" />
+            <rect x="24" y="42" width="235" height="94" rx="8" fill="#262626" stroke="#3c3c3c" />
+            <text x="40" y="70" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">1. Split cronológico + ADF</text>
+            <text x="40" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">data_processing.py</text>
+            <text x="40" y="114" fill="#959595" font-family="Consolas, monospace" font-size="11">últimos 29 meses = test</text>
+            <line x1="259" y1="89" x2="306" y2="89" stroke="#6aabf1" stroke-width="2" />
+            <rect x="308" y="42" width="255" height="94" rx="8" fill="#262626" stroke="#d97757" />
+            <text x="324" y="70" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">2. SARIMA / Prophet / Naive</text>
+            <text x="324" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">src/models.py</text>
+            <text x="324" y="114" fill="#959595" font-family="Consolas, monospace" font-size="11">holdout + walk-forward 6m</text>
+            <line x1="563" y1="89" x2="610" y2="89" stroke="#6aabf1" stroke-width="2" />
+            <rect x="612" y="42" width="244" height="94" rx="8" fill="#262626" stroke="#6cc992" />
+            <text x="628" y="70" fill="#6cc992" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">3. Métricas y Figuras</text>
+            <text x="628" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">src/evaluate.py</text>
+            <text x="628" y="114" fill="#959595" font-family="Consolas, monospace" font-size="11">JSON + CSV + PNGs</text>
+          </svg>
+          <figcaption>Flujo de <code>src/run_pipeline.py</code> hacia <code>results/summary_metrics.json</code> y <code>results/walk_forward_results.csv</code>.</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>3. Datos de entrada, resultados reales y conclusiones</h2>
+        <p>Comparación sobre el holdout cronológico de 29 meses:</p>
+        <table>
+          <thead><tr><th>Modelo</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SARIMA (1,1,0)(0,1,0,12)</strong></td><td class="num"><strong>28.57</strong></td><td class="num"><strong>35.10</strong></td><td class="num"><strong>6.13%</strong></td></tr>
+            <tr><td>Prophet</td><td class="num">33.90</td><td class="num">41.33</td><td class="num">7.72%</td></tr>
+            <tr><td>Baseline naive-estacional</td><td class="num">64.76</td><td class="num">75.23</td><td class="num">14.04%</td></tr>
+          </tbody>
+        </table>
+        <p>Walk-forward validation de SARIMA (MAE promedio por horizonte en meses):</p>
+        <table>
+          <thead><tr><th>Horizonte (meses)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+          <tbody>
+            <tr><td>MAE promedio</td><td class="num">17.15</td><td class="num">15.75</td><td class="num">15.92</td><td class="num">19.58</td><td class="num">19.46</td><td class="num">21.94</td></tr>
+          </tbody>
+        </table>
+        <pre><code>venv\Scripts\python src\run_pipeline.py
+python -m pytest tests</code></pre>
+      </section>
+      <footer><span>Cristian Esteban Peña Velandia · Directriz Fase 5</span><span>Fuente: <code>time-series-forecasting/README.md</code></span></footer>
+    </div>
+  </body>
+</html>

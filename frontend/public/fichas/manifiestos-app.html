@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>manifiestos-app — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#191919; --surface:#222222; --surface-alt:#262626; --border:#303030; --ink:rgba(255,255,255,0.93); --ink-sec:#c2c2c2; --ink-muted:#959595; --link:#6aabf1; --accent:#d97757; --code-bg:rgba(255,255,255,0.075); --ok:#6cc992; --body-weight:360; }
+      html[data-theme='light'] { --bg:#faf9f6; --surface:#ffffff; --surface-alt:#f3f1ec; --border:#e0ddd4; --ink:rgba(20,22,26,0.93); --ink-sec:#444954; --ink-muted:#6c727f; --link:#1f6feb; --accent:#c85d3b; --code-bg:rgba(20,22,26,0.06); --ok:#1b7f46; --body-weight:400; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:15px; font-weight:var(--body-weight); line-height:1.4; }
+      .page-wrap { width:100%; padding:2.2rem clamp(1.25rem,8vw,4cm) 4rem; }
+      .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; padding-bottom:1rem; margin-bottom:1.8rem; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--ink-sec); }
+      .topbar a { color:var(--link); text-decoration:none; }
+      .topbar-actions { display:flex; align-items:center; gap:0.75rem; }
+      .pill { padding:0.18rem 0.6rem; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--accent); font-family:Consolas,monospace; font-size:12px; }
+      .theme-btn { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--ink-sec); font-family:Consolas,monospace; font-size:12px; padding:0.25rem 0.65rem; border-radius:6px; }
+      .eyebrow { margin:0 0 0.4rem; color:var(--accent); font-family:Consolas,monospace; font-size:12.5px; }
+      h1,h2,h3 { font-weight:600; line-height:1.3; margin:1.6rem 0 0.6rem; }
+      h1 { font-size:28px; margin-top:0; } h2 { font-size:22px; padding-bottom:0.35rem; border-bottom:1px solid var(--border); } h3 { font-size:18px; }
+      p { margin:0 0 0.75em; text-align:justify; hyphens:auto; }
+      code { font-family:Consolas,monospace; font-size:13.5px; background:var(--code-bg); padding:0.08rem 0.32rem; border-radius:4px; }
+      pre { margin:0.9rem 0; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow-x:auto; font-family:Consolas,monospace; font-size:13.5px; line-height:1.5; }
+      pre code { background:none; padding:0; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:0.85rem; margin-top:1.2rem; }
+      .meta-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.8rem 0.95rem; }
+      .meta-label { font-size:12px; color:var(--ink-muted); font-family:Consolas,monospace; margin-bottom:0.2rem; }
+      .meta-value { font-size:16px; font-weight:600; }
+      figure.diagram { margin:1.2rem 0; padding:1rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+      figure.diagram svg { width:100%; height:auto; display:block; }
+      figcaption { margin-top:0.65rem; font-size:13px; color:var(--ink-muted); text-align:center; }
+      ul { margin:0.4rem 0 0.9rem; padding-left:1.35rem; } li { margin-bottom:0.35rem; }
+      footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); font-size:13px; color:var(--ink-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <a href="/">← Volver al portafolio (cterry009)</a>
+        <div class="topbar-actions">
+          <span class="pill">cterry009/manifiestos-app</span>
+          <button class="theme-btn" type="button" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')">Alternar claro/oscuro</button>
+        </div>
+      </nav>
+      <header>
+        <p class="eyebrow">FICHA TÉCNICA · PRODUCTO FULL-STACK PWA · FASE 5</p>
+        <h1>manifiestos-app</h1>
+        <p>Aplicación web instalable (PWA) para extraer automáticamente campos de Manifiestos Electrónicos de Carga (RNDC) en PDF o fotografía, gestionar acumulados mensuales, generar alertas de SOAT y exportar reportes a Excel sin requerir APIs de IA pagas.</p>
+        <div class="meta-grid">
+          <div class="meta-card"><div class="meta-label">BACKEND</div><div class="meta-value">FastAPI · SQLite</div></div>
+          <div class="meta-card"><div class="meta-label">EXTRACCIÓN</div><div class="meta-value">pdfplumber + Tesseract OCR</div></div>
+          <div class="meta-card"><div class="meta-label">FRONTEND</div><div class="meta-value">React · TypeScript · Vite PWA</div></div>
+          <div class="meta-card"><div class="meta-label">DESPLIEGUE</div><div class="meta-value">Docker · Fly.io · CI</div></div>
+        </div>
+      </header>
+      <section>
+        <h2>1. Introducción y marco teórico</h2>
+        <p>Los manifiestos del RNDC comparten etiquetas estándar independientemente del software de origen. El motor combina extracción directa de capa de texto (<code>pdfplumber</code>) con expresiones regulares ancladas y respaldo de visión local mediante <strong>Tesseract OCR</strong> en español: prueba las 4 rotaciones (0°/90°/180°/270°) para enderezar fotos y aplica OCR por mosaicos cuando sellos o ruido visual degradan la lectura de página completa.</p>
+      </section>
+      <section>
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p>La arquitectura desacopla el frontend PWA en React/TypeScript, la API FastAPI, el pipeline de extracción/OCR, la persistencia en SQLite, la exportación a Excel, las alertas SOAT (30 días) y el bot opcional de WhatsApp.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 880 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de manifiestos-app">
+            <rect x="0" y="0" width="880" height="190" rx="10" fill="#1e1e1e" />
+            <rect x="20" y="42" width="185" height="102" rx="8" fill="#262626" stroke="#3c3c3c" />
+            <text x="36" y="70" fill="#6aabf1" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">Entrada PDF / Foto</text>
+            <text x="36" y="95" fill="#eaeaea" font-family="Consolas, monospace" font-size="11">PWA React + Vite</text>
+            <text x="36" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">o bot WhatsApp</text>
+            <line x1="205" y1="93" x2="245" y2="93" stroke="#d97757" stroke-width="2" />
+            <rect x="247" y="42" width="215" height="102" rx="8" fill="#262626" stroke="#d97757" />
+            <text x="263" y="70" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">Extracción + OCR Local</text>
+            <text x="263" y="95" fill="#eaeaea" font-family="Consolas, monospace" font-size="11">pdfplumber + regex RNDC</text>
+            <text x="263" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">4 rotaciones + mosaicos</text>
+            <line x1="462" y1="93" x2="502" y2="93" stroke="#d97757" stroke-width="2" />
+            <rect x="504" y="42" width="170" height="102" rx="8" fill="#262626" stroke="#6cc992" />
+            <text x="520" y="70" fill="#6cc992" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">FastAPI + SQLite</text>
+            <text x="520" y="95" fill="#eaeaea" font-family="Consolas, monospace" font-size="11">login admin + CRUD</text>
+            <text x="520" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">acumulado mensual</text>
+            <line x1="674" y1="93" x2="708" y2="93" stroke="#d97757" stroke-width="2" />
+            <rect x="710" y="42" width="150" height="102" rx="8" fill="#262626" stroke="#6aabf1" />
+            <text x="726" y="70" fill="#6aabf1" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">Salidas</text>
+            <text x="726" y="95" fill="#eaeaea" font-family="Consolas, monospace" font-size="11">Dashboard + Excel</text>
+            <text x="726" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">Alertas SOAT 30d</text>
+          </svg>
+          <figcaption>Flujo completo de digitalización, corrección manual asistida y alertas operativas.</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>3. Capacidades implementadas, límites y ejecución</h2>
+        <ul>
+          <li><strong>Campos extraídos:</strong> fecha, manifiesto, autorización, origen/destino, empresa, NIT, placa, conductor, titular, valor total, anticipo, neto, saldo a pagar, aseguradora/póliza/vencimiento SOAT.</li>
+          <li><strong>Limitación conocida documentada:</strong> PDFs de origen con codificación defectuosa de fuentes sustituyen tildes o <code>ñ</code> por <code>?</code>, editable en pantalla antes de guardar.</li>
+          <li><strong>Verificación:</strong> <code>pytest</code> en backend, lint y build frontend en GitHub Actions en cada push.</li>
+        </ul>
+        <pre><code>cp .env.example .env
+docker compose up --build
+cd backend &amp;&amp; python -m pytest tests</code></pre>
+      </section>
+      <footer><span>Cristian Esteban Peña Velandia · Directriz Fase 5</span><span>Fuente: <code>manifiestos-app/README.md</code></span></footer>
+    </div>
+  </body>
+</html>
