@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOMBRE_PROYECTO — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #191919;
+        --surface: #222222;
+        --surface-alt: #262626;
+        --border: #303030;
+        --ink: rgba(255, 255, 255, 0.93);
+        --ink-sec: #c2c2c2;
+        --ink-muted: #959595;
+        --link: #6aabf1;
+        --accent: #d97757;
+        --code-bg: rgba(255, 255, 255, 0.075);
+        --body-weight: 360;
+      }
+      html[data-theme='light'] {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-alt: #f3f1ec;
+        --border: #e0ddd4;
+        --ink: rgba(20, 22, 26, 0.93);
+        --ink-sec: #444954;
+        --ink-muted: #6c727f;
+        --link: #1f6feb;
+        --accent: #c85d3b;
+        --code-bg: rgba(20, 22, 26, 0.06);
+        --body-weight: 400;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: 15px;
+        font-weight: var(--body-weight);
+        line-height: 1.4;
+      }
+      .page-wrap { width: 100%; padding: 2.2rem clamp(1.25rem, 8vw, 4cm) 4rem; }
+      .topbar {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 0.75rem; padding-bottom: 1rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border);
+        font-size: 13.5px; color: var(--ink-sec);
+      }
+      .topbar a { color: var(--link); text-decoration: none; }
+      .theme-btn {
+        cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink-sec); font-family: Consolas, monospace; font-size: 12px; padding: 0.25rem 0.65rem; border-radius: 6px;
+      }
+      h1, h2, h3 { font-weight: 600; line-height: 1.3; margin: 1.6rem 0 0.6rem; }
+      h1 { font-size: 28px; margin-top: 0; }
+      h2 { font-size: 22px; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+      h3 { font-size: 18px; }
+      p { margin: 0 0 0.75em; text-align: justify; hyphens: auto; }
+      code { font-family: Consolas, monospace; font-size: 13.5px; background: var(--code-bg); padding: 0.08rem 0.32rem; border-radius: 4px; }
+      pre { margin: 0.9rem 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.5; }
+      pre code { background: none; padding: 0; }
+      figure.diagram { margin: 1.2rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+      table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13.5px; }
+      th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+      th { background: var(--surface-alt); font-family: Consolas, monospace; font-size: 12.5px; }
+      footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted); }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <a href="/">← Volver al portafolio</a>
+        <button class="theme-btn" type="button" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light')">Alternar claro/oscuro</button>
+      </nav>
+      <header>
+        <h1>NOMBRE_PROYECTO</h1>
+        <p>Resumen de 1 párrafo del problema y alcance real del repositorio.</p>
+      </header>
+      <section>
+        <h2>1. Introducción y marco teórico</h2>
+        <p>Motivación, planteamiento de objetivos e hipótesis o criterios de éxito.</p>
+      </section>
+      <section>
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p>Descripción modular del repositorio y flujo principal de ejecución.</p>
+        <figure class="diagram">
+          <!-- Reemplazar con SVG embebido de la arquitectura real -->
+          <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="600" height="120" rx="8" fill="#1e1e1e" />
+            <text x="300" y="64" fill="#d97757" font-family="Consolas, monospace" font-size="14" text-anchor="middle">Diagrama SVG de arquitectura aquí</text>
+          </svg>
+        </figure>
+      </section>
+      <section>
+        <h2>3. Datos de entrada, resultados reales y conclusiones</h2>
+        <p>Solo cifras y salidas verificadas en corrida real (nunca métricas inventadas).</p>
+        <pre><code># Comando reproducible aquí</code></pre>
+      </section>
+      <footer>Plantilla estándar (`DIRECTRIZ-PROYECTOS.md`)</footer>
+    </div>
+  </body>
+</html>

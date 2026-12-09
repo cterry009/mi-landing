@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ml-model-comparison — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #191919;
+        --surface: #222222;
+        --surface-alt: #262626;
+        --border: #303030;
+        --ink: rgba(255, 255, 255, 0.93);
+        --ink-sec: #c2c2c2;
+        --ink-muted: #959595;
+        --link: #6aabf1;
+        --accent: #d97757;
+        --code-bg: rgba(255, 255, 255, 0.075);
+        --ok: #6cc992;
+        --body-weight: 360;
+      }
+      html[data-theme='light'] {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-alt: #f3f1ec;
+        --border: #e0ddd4;
+        --ink: rgba(20, 22, 26, 0.93);
+        --ink-sec: #444954;
+        --ink-muted: #6c727f;
+        --link: #1f6feb;
+        --accent: #c85d3b;
+        --code-bg: rgba(20, 22, 26, 0.06);
+        --ok: #1b7f46;
+        --body-weight: 400;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: 15px;
+        font-weight: var(--body-weight);
+        line-height: 1.4;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page-wrap { width: 100%; padding: 2.2rem clamp(1.25rem, 8vw, 4cm) 4rem; }
+      .topbar {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 0.75rem 1.5rem; padding-bottom: 1rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border);
+        font-size: 13.5px; color: var(--ink-sec);
+      }
+      .topbar a { color: var(--link); text-decoration: none; }
+      .topbar a:hover { text-decoration: underline; }
+      .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+      .pill {
+        padding: 0.18rem 0.6rem; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--accent); font-family: Consolas, monospace; font-size: 12px;
+      }
+      .theme-btn {
+        cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink-sec); font-family: Consolas, monospace; font-size: 12px; padding: 0.25rem 0.65rem; border-radius: 6px;
+      }
+      .eyebrow { margin: 0 0 0.4rem; color: var(--accent); font-family: Consolas, monospace; font-size: 12.5px; }
+      h1, h2, h3 { font-weight: 600; line-height: 1.3; margin: 1.6rem 0 0.6rem; }
+      h1 { font-size: 28px; margin-top: 0; }
+      h2 { font-size: 22px; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+      h3 { font-size: 18px; }
+      p { margin: 0 0 0.75em; text-align: justify; hyphens: auto; }
+      strong { font-weight: 600; }
+      code { font-family: Consolas, monospace; font-size: 13.5px; background: var(--code-bg); padding: 0.08rem 0.32rem; border-radius: 4px; }
+      pre { margin: 0.9rem 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.5; }
+      pre code { background: none; padding: 0; }
+      .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-top: 1.2rem; }
+      .meta-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 0.95rem; }
+      .meta-label { font-size: 12px; color: var(--ink-muted); font-family: Consolas, monospace; margin-bottom: 0.2rem; }
+      .meta-value { font-size: 16px; font-weight: 600; }
+      figure.diagram { margin: 1.2rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+      figure.diagram svg { width: 100%; height: auto; display: block; }
+      figcaption { margin-top: 0.65rem; font-size: 13px; color: var(--ink-muted); text-align: center; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+      table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13.5px; }
+      th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+      th { background: var(--surface-alt); font-family: Consolas, monospace; font-size: 12.5px; }
+      td.num { font-family: Consolas, monospace; text-align: right; }
+      .callout {
+        margin: 1rem 0; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--border);
+        border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-sec);
+      }
+      .callout strong { color: var(--accent); }
+      footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <div><a href="/">← Volver al portafolio (cterry009)</a></div>
+        <div class="topbar-actions">
+          <span class="pill">cterry009/ml-model-comparison</span>
+          <button class="theme-btn" type="button" onclick="toggleTheme()">Alternar claro/oscuro</button>
+        </div>
+      </nav>
+
+      <header>
+        <p class="eyebrow">FICHA TÉCNICA · PORTAFOLIO ML · FASE 5</p>
+        <h1>ml-model-comparison</h1>
+        <p>
+          Evaluación comparativa controlada de tres familias de clasificación supervisada (Logistic
+          Regression, Random Forest y XGBoost) sobre el dataset Breast Cancer Wisconsin (569
+          muestras), mediante validación cruzada estratificada de 5 folds, ingeniería de rasgos
+          morfológicos y análisis conjunto de precisión y costo de entrenamiento.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">REPOSITORIO</div>
+            <div class="meta-value">cterry009 · master</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">DATASET</div>
+            <div class="meta-value">569 muestras · 32 features</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">METODOLOGÍA</div>
+            <div class="meta-value">5-fold StratifiedKFold</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">GANADOR</div>
+            <div class="meta-value">XGBoost (ROC-AUC 0.9953)</div>
+          </div>
+        </div>
+      </header>
+
+      <section id="bloque-1">
+        <h2>1. Introducción y marco teórico</h2>
+        <p>
+          En conjuntos de tamaño reducido (569 observaciones), un único split train/test introduce
+          varianza en la estimación de métricas y favorece comparaciones poco robustas. Usar
+          <strong>StratifiedKFold (5 folds)</strong> junto con un split 80/20 reproducible permite
+          evaluar estabilidad y compromisos entre capacidad lineal, costo computacional e
+          interpretabilidad.
+        </p>
+        <p>
+          Sobre las 30 características celulares originales se construyeron dos razones geométricas
+          con significado físico-morfológico: <code>perimeter_area_ratio</code> (irregularidad del
+          contorno nuclear) y <code>worst_mean_radius_ratio</code> (heterogeneidad entre el peor
+          radio y la media dentro de cada muestra).
+        </p>
+      </section>
+
+      <section id="bloque-2">
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p>
+          El flujo se organiza en tres módulos bajo <code>src/</code> y un orquestador único
+          (<code>run.py</code>) que exporta la tabla consolidada en
+          <code>results/comparison_table.csv</code> y los gráficos diagnósticos en
+          <code>results/figuras/</code>.
+        </p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de ml-model-comparison">
+            <rect x="0" y="0" width="880" height="185" rx="10" fill="#1e1e1e" />
+            <rect x="24" y="42" width="235" height="98" rx="8" fill="#262626" stroke="#3c3c3c" />
+            <text x="40" y="70" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">1. Datos y Features</text>
+            <text x="40" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">src/data_processing.py</text>
+            <text x="40" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">+2 ratios morfológicos</text>
+
+            <line x1="259" y1="91" x2="306" y2="91" stroke="#6aabf1" stroke-width="2" />
+            <polygon points="306,86 316,91 306,96" fill="#6aabf1" />
+
+            <rect x="318" y="42" width="245" height="98" rx="8" fill="#262626" stroke="#d97757" />
+            <text x="334" y="70" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">2. Validación Cruzada</text>
+            <text x="334" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">src/models.py</text>
+            <text x="334" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">LR · RF · XGB (5-fold CV)</text>
+
+            <line x1="563" y1="91" x2="610" y2="91" stroke="#6aabf1" stroke-width="2" />
+            <polygon points="610,86 620,91 610,96" fill="#6aabf1" />
+
+            <rect x="622" y="42" width="234" height="98" rx="8" fill="#262626" stroke="#6cc992" />
+            <text x="638" y="70" fill="#6cc992" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">3. Salidas y Gráficas</text>
+            <text x="638" y="94" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">src/evaluate.py</text>
+            <text x="638" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">CSV · ROC · Feature Imp.</text>
+          </svg>
+          <figcaption>Pipeline de <code>run.py</code> desde carga/ingeniería de variables hasta tabla y figuras.</figcaption>
+        </figure>
+      </section>
+
+      <section id="bloque-3">
+        <h2>3. Datos de entrada, resultados reales y conclusiones</h2>
+        <p>
+          Resultados promedio en 5-fold StratifiedKFold sobre Breast Cancer Wisconsin (Diagnostic),
+          registrados en <code>results/comparison_table.csv</code>:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1</th>
+                <th>ROC-AUC</th>
+                <th>Tiempo (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Logistic Regression</td>
+                <td class="num">0.9543</td>
+                <td class="num">0.9572</td>
+                <td class="num">0.9720</td>
+                <td class="num">0.9640</td>
+                <td class="num">0.9917</td>
+                <td class="num">0.516</td>
+              </tr>
+              <tr>
+                <td>Random Forest</td>
+                <td class="num">0.9578</td>
+                <td class="num">0.9673</td>
+                <td class="num">0.9664</td>
+                <td class="num">0.9664</td>
+                <td class="num">0.9935</td>
+                <td class="num">0.084</td>
+              </tr>
+              <tr>
+                <td><strong>XGBoost</strong></td>
+                <td class="num"><strong>0.9684</strong></td>
+                <td class="num"><strong>0.9751</strong></td>
+                <td class="num"><strong>0.9748</strong></td>
+                <td class="num"><strong>0.9748</strong></td>
+                <td class="num"><strong>0.9953</strong></td>
+                <td class="num">0.166</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Conclusiones e interpretabilidad:</strong>
+          <strong>XGBoost</strong> lidera las cinco métricas predictivas con <code>0.166 s</code> de
+          entrenamiento; <strong>Random Forest</strong> es el más rápido (<code>0.084 s</code>) con
+          ROC-AUC casi idéntico (<code>0.9935</code>). De las dos variables derivadas, solo
+          <code>worst_mean_radius_ratio</code> ingresa al top 15 (6º lugar, ~1.2% de importancia),
+          mientras que <code>worst radius</code> y <code>worst perimeter</code> concentran ~78% del
+          poder discriminante.
+        </div>
+
+        <pre><code>python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+venv\Scripts\python run.py</code></pre>
+      </section>
+
+      <footer>
+        <span>Cristian Esteban Peña Velandia · Directriz Fase 5 (`DIRECTRIZ-PROYECTOS.md`)</span>
+        <span>Fuente verificada: <code>ml-model-comparison/README.md</code></span>
+      </footer>
+    </div>
+    <script>
+      function toggleTheme() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      }
+    </script>
+  </body>
+</html>

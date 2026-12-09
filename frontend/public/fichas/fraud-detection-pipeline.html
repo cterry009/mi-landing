@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fraud-detection-pipeline — Ficha Técnica | Cristian Peña</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,360;0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #191919;
+        --surface: #222222;
+        --surface-alt: #262626;
+        --border: #303030;
+        --ink: rgba(255, 255, 255, 0.93);
+        --ink-sec: #c2c2c2;
+        --ink-muted: #959595;
+        --link: #6aabf1;
+        --accent: #d97757;
+        --code-bg: rgba(255, 255, 255, 0.075);
+        --ok: #6cc992;
+        --warn: #e09f5a;
+        --body-weight: 360;
+      }
+      html[data-theme='light'] {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-alt: #f3f1ec;
+        --border: #e0ddd4;
+        --ink: rgba(20, 22, 26, 0.93);
+        --ink-sec: #444954;
+        --ink-muted: #6c727f;
+        --link: #1f6feb;
+        --accent: #c85d3b;
+        --code-bg: rgba(20, 22, 26, 0.06);
+        --ok: #1b7f46;
+        --warn: #9a5b13;
+        --body-weight: 400;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: 15px;
+        font-weight: var(--body-weight);
+        line-height: 1.4;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page-wrap { width: 100%; padding: 2.2rem clamp(1.25rem, 8vw, 4cm) 4rem; }
+      .topbar {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 0.75rem 1.5rem; padding-bottom: 1rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border);
+        font-size: 13.5px; color: var(--ink-sec);
+      }
+      .topbar a { color: var(--link); text-decoration: none; }
+      .topbar a:hover { text-decoration: underline; }
+      .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+      .pill {
+        padding: 0.18rem 0.6rem; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--accent); font-family: Consolas, monospace; font-size: 12px;
+      }
+      .theme-btn {
+        cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink-sec); font-family: Consolas, monospace; font-size: 12px; padding: 0.25rem 0.65rem; border-radius: 6px;
+      }
+      .eyebrow { margin: 0 0 0.4rem; color: var(--accent); font-family: Consolas, monospace; font-size: 12.5px; }
+      h1, h2, h3 { font-weight: 600; line-height: 1.3; margin: 1.6rem 0 0.6rem; }
+      h1 { font-size: 28px; margin-top: 0; }
+      h2 { font-size: 22px; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+      h3 { font-size: 18px; }
+      p { margin: 0 0 0.75em; text-align: justify; hyphens: auto; }
+      strong { font-weight: 600; }
+      code { font-family: Consolas, monospace; font-size: 13.5px; background: var(--code-bg); padding: 0.08rem 0.32rem; border-radius: 4px; }
+      pre { margin: 0.9rem 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.5; }
+      pre code { background: none; padding: 0; }
+      .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-top: 1.2rem; }
+      .meta-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 0.95rem; }
+      .meta-label { font-size: 12px; color: var(--ink-muted); font-family: Consolas, monospace; margin-bottom: 0.2rem; }
+      .meta-value { font-size: 16px; font-weight: 600; }
+      figure.diagram { margin: 1.2rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+      figure.diagram svg { width: 100%; height: auto; display: block; }
+      figcaption { margin-top: 0.65rem; font-size: 13px; color: var(--ink-muted); text-align: center; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+      table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13.5px; }
+      th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+      th { background: var(--surface-alt); font-family: Consolas, monospace; font-size: 12.5px; }
+      td.num { font-family: Consolas, monospace; text-align: right; }
+      .callout {
+        margin: 1rem 0; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--border);
+        border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-sec);
+      }
+      .callout strong { color: var(--accent); }
+      footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <nav class="topbar">
+        <div><a href="/">← Volver al portafolio (cterry009)</a></div>
+        <div class="topbar-actions">
+          <span class="pill">cterry009/fraud-detection-pipeline</span>
+          <button class="theme-btn" type="button" onclick="toggleTheme()">Alternar claro/oscuro</button>
+        </div>
+      </nav>
+
+      <header>
+        <p class="eyebrow">FICHA TÉCNICA · PORTAFOLIO ML · FASE 5</p>
+        <h1>fraud-detection-pipeline</h1>
+        <p>
+          Pipeline reproducible de detección de fraude con tarjeta de crédito bajo desbalance
+          extremo de clases (~0.17%), diseñado para evaluar estrategias de remuestreo y pesos de
+          clase usando AUC-PR y análisis de umbral orientado al costo de negocio en lugar de
+          accuracy o threshold fijo 0.5.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">REPOSITORIO</div>
+            <div class="meta-value">cterry009 · master</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">DATASET SINTÉTICO</div>
+            <div class="meta-value">80 000 tx (0.17% fraude)</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">MÉTRICA CLAVE</div>
+            <div class="meta-value">AUC-PR = 0.838</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">GANADOR</div>
+            <div class="meta-value">XGBoost + scale_pos_weight</div>
+          </div>
+        </div>
+      </header>
+
+      <section id="bloque-1">
+        <h2>1. Introducción y marco teórico</h2>
+        <p>
+          Cuando solo 0.17% de las observaciones pertenecen a la clase positiva, un clasificador
+          trivial que predice todo como legítimo logra 99.83% de accuracy, e incluso el área bajo la
+          curva ROC (ROC-AUC) suele mantenerse artificialmente alta debido a la gran masa de
+          verdaderos negativos. En fraude financiero, la curva Precision–Recall y su integral
+          (<strong>AUC-PR</strong>) reflejan con fidelidad la capacidad de capturar fraudes reales sin
+          disparar falsas alarmas.
+        </p>
+        <p>
+          De acuerdo con <code>docs/PROYECTO.md</code>, los objetivos específicos comparan dos
+          algoritmos basados en árboles (<strong>Random Forest</strong> y <strong>XGBoost</strong>)
+          frente a dos mecanismos de compensación de desbalance: sobremuestreo sintético
+          (<strong>SMOTE</strong> aplicado estrictamente solo en entrenamiento para evitar fuga de
+          datos) y ponderación de costos (<code>class_weight='balanced'</code> /
+          <code>scale_pos_weight</code>), cerrando con un barrido de umbral explícito.
+        </p>
+      </section>
+
+      <section id="bloque-2">
+        <h2>2. Explicación del código y arquitectura</h2>
+        <p>
+          El pipeline está desacoplado en cuatro módulos dentro de <code>src/</code> y orquestado
+          de extremo a extremo desde <code>run_pipeline.py</code>. El preprocesamiento escala
+          únicamente <code>Amount</code> y <code>Time</code> (manteniendo <code>V1</code>–<code>V28</code>
+          como componentes PCA ya normalizadas) sobre una partición estratificada.
+        </p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 880 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de fraud-detection-pipeline">
+            <rect x="0" y="0" width="880" height="190" rx="10" fill="#1e1e1e" />
+            <rect x="20" y="45" width="185" height="96" rx="8" fill="#262626" stroke="#3c3c3c" />
+            <text x="34" y="72" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">1. Preproceso</text>
+            <text x="34" y="96" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">data_processing.py</text>
+            <text x="34" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">split estrat. + escala</text>
+
+            <line x1="205" y1="93" x2="238" y2="93" stroke="#6aabf1" stroke-width="2" />
+            <polygon points="238,88 248,93 238,98" fill="#6aabf1" />
+
+            <rect x="250" y="45" width="185" height="96" rx="8" fill="#262626" stroke="#3c3c3c" />
+            <text x="264" y="72" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">2. Desbalance</text>
+            <text x="264" y="96" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">resampling.py</text>
+            <text x="264" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">SMOTE (train) vs pesos</text>
+
+            <line x1="435" y1="93" x2="468" y2="93" stroke="#6aabf1" stroke-width="2" />
+            <polygon points="468,88 478,93 468,98" fill="#6aabf1" />
+
+            <rect x="480" y="45" width="175" height="96" rx="8" fill="#262626" stroke="#d97757" />
+            <text x="494" y="72" fill="#d97757" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">3. Modelos (4x)</text>
+            <text x="494" y="96" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">model.py</text>
+            <text x="494" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">RF / XGBoost</text>
+
+            <line x1="655" y1="93" x2="688" y2="93" stroke="#6aabf1" stroke-width="2" />
+            <polygon points="688,88 698,93 688,98" fill="#6aabf1" />
+
+            <rect x="700" y="45" width="160" height="96" rx="8" fill="#262626" stroke="#6cc992" />
+            <text x="714" y="72" fill="#6cc992" font-family="Consolas, monospace" font-size="12.5" font-weight="bold">4. Evaluación</text>
+            <text x="714" y="96" fill="#eaeaea" font-family="Consolas, monospace" font-size="11.5">evaluate.py</text>
+            <text x="714" y="116" fill="#959595" font-family="Consolas, monospace" font-size="11">AUC-PR + threshold</text>
+          </svg>
+          <figcaption>Flujo del pipeline en <code>run_pipeline.py</code> hacia <code>results/metrics.json</code> y <code>results/figuras/</code>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="bloque-3">
+        <h2>3. Datos de entrada, resultados reales y conclusiones</h2>
+        <p>
+          Evaluado sobre el conjunto sintético documentado en el repositorio (<strong>80 000</strong>
+          transacciones, <strong>136</strong> fraudes = 0.17%), contrastando las 4 combinaciones en
+          <code>results/metrics.json</code>:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variante</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1</th>
+                <th>ROC-AUC</th>
+                <th>AUC-PR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RF + SMOTE</td>
+                <td class="num">0.733</td>
+                <td class="num">0.407</td>
+                <td class="num">0.524</td>
+                <td class="num">0.976</td>
+                <td class="num">0.645</td>
+              </tr>
+              <tr>
+                <td>RF + class_weight</td>
+                <td class="num">1.000</td>
+                <td class="num">0.148</td>
+                <td class="num">0.258</td>
+                <td class="num">0.978</td>
+                <td class="num">0.722</td>
+              </tr>
+              <tr>
+                <td>XGBoost + SMOTE</td>
+                <td class="num">0.697</td>
+                <td class="num">0.852</td>
+                <td class="num">0.767</td>
+                <td class="num">0.996</td>
+                <td class="num">0.832</td>
+              </tr>
+              <tr>
+                <td><strong>XGBoost + scale_pos_weight</strong></td>
+                <td class="num"><strong>0.875</strong></td>
+                <td class="num"><strong>0.778</strong></td>
+                <td class="num"><strong>0.824</strong></td>
+                <td class="num"><strong>0.994</strong></td>
+                <td class="num"><strong>0.838</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Hallazgo clave (y trampa de métricas):</strong>
+          <code>RF + class_weight</code> alcanza <code>1.000</code> de precision y
+          <code>0.978</code> de ROC-AUC, pero su recall cae a <code>0.148</code> (deja pasar ~85%
+          de los fraudes). <strong>XGBoost + scale_pos_weight</strong> lidera en
+          <strong>AUC-PR (0.838)</strong> y F1 (<code>0.824</code>) sin requerir síntesis de datos
+          con SMOTE, y el análisis de <code>results/figuras/threshold_analysis.png</code> permite
+          calibrar el punto de corte según el costo relativo de cada error.
+        </div>
+
+        <pre><code>python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+venv\Scripts\python run_pipeline.py</code></pre>
+      </section>
+
+      <footer>
+        <span>Cristian Esteban Peña Velandia · Directriz Fase 5 (`DIRECTRIZ-PROYECTOS.md`)</span>
+        <span>Fuente verificada: <code>fraud-detection-pipeline/README.md</code></span>
+      </footer>
+    </div>
+    <script>
+      function toggleTheme() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      }
+    </script>
+  </body>
+</html>
