@@ -42,3 +42,13 @@ test('POST /api/contact rechaza el cuerpo vacío', async () => {
   const res = await post({})
   assert.equal(res.status, 400)
 })
+
+test('POST /api/contact rechaza un email que no es texto', async () => {
+  const res = await post({ email: 12345 })
+  assert.equal(res.status, 400)
+})
+
+test('POST /api/contact rechaza un email vacío', async () => {
+  const res = await post({ email: '' })
+  assert.equal(res.status, 400)
+})
