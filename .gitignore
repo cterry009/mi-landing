@@ -4,3 +4,13 @@ dist/
 .env.*
 !.env.example
 *.log
+
+# Archivos de agentes (datos personales; regla de Cristo 2026-12-09)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+PROYECTO*.md
+.gemini/
+.claude/launch.json
+.claude/settings.local.json
+_launched.log

@@ -1,0 +1,5 @@
+# Tareas sincronizables — mi-landing
+
+> Formato compatible con Calendar (solo título/subtítulo corto). Marca `[x]` cuando exista evidencia verificable (commit, test o archivo).
+
+- [ ] Definir próximo hito verificable — registrar objetivo concreto en `openspec/changes/`

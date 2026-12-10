@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>phys-orchestrator — Ficha Técnica | Cristian Peña</title>
+    <title>orchestrator — Ficha Técnica | Cristian Peña</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -80,12 +80,12 @@
         <button class="theme-btn" type="button" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light')">Alternar claro/oscuro</button>
       </nav>
       <header>
-        <h1>phys-orchestrator</h1>
+        <h1>orchestrator</h1>
         <p>Orquestador central unificado que absorbe la lógica de clasificación heurística y enrutamiento calibrado por esfuerzo, gestionando perfiles de créditos múltiples y un sandbox científico aislado para verificación simbólica y numérica.</p>
       </header>
       <section>
         <h2>1. Introducción y marco teórico</h2>
-        <p><code>phys-orchestrator</code> resuelve la fragmentación operativa entre <code>model-router-saas</code> y <code>benchmark_orquestador</code>. El sistema unifica la clasificación de dificultad (<code>score_task</code>) y el enrutamiento por esfuerzo (<code>EffortRouter</code>) en un único módulo tipado (<code>unified_router.py</code>). El objetivo es garantizar la continuidad operativa mediante un fallback local Ollama de costo cero y asegurar la integridad científica mediante un sandbox aislado que ejecuta <code>SymPy</code> y <code>NumPy</code> sin acceso a red.</p>
+        <p><code>orchestrator</code> (ex <code>phys-orchestrator</code>) resuelve la fragmentación operativa entre <code>model-router-saas</code>, <code>benchmark_orquestador</code> y <code>agent-control-center</code>. El sistema unifica la clasificación de dificultad (<code>score_task</code>), el enrutamiento por esfuerzo (<code>EffortRouter</code>) en un único módulo tipado (<code>unified_router.py</code>) y el panel local de monitoreo (<code>interfaz/</code>). El objetivo es garantizar la continuidad operativa mediante un fallback local Ollama de costo cero y asegurar la integridad científica mediante un sandbox aislado que ejecuta <code>SymPy</code> y <code>NumPy</code> sin acceso a red.</p>
       </section>
       <section>
         <h2>2. Explicación del código y arquitectura</h2>
