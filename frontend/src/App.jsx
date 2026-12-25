@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { isValidEmail } from './lib/validate.js'
 
 const GITHUB_PROFILE = 'https://github.com/cterry009'
 const CONTACT_EMAIL = 'c.terry009@gmail.com'
@@ -162,10 +163,13 @@ function App() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (!isValidEmail(email)) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
     try {
       if (DEMO) {
-        if (!email.includes('@')) throw new Error('email inválido')
         await new Promise((r) => setTimeout(r, 400))
         setStatus('sent')
         setEmail('')

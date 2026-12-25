@@ -38,6 +38,11 @@ test('POST /api/contact rechaza un email sin @', async () => {
   assert.equal(res.status, 400)
 })
 
+test('POST /api/contact rechaza emails incompletos', async () => {
+  assert.equal((await post({ email: 'a@' })).status, 400)
+  assert.equal((await post({ email: 'sin-arroba' })).status, 400)
+})
+
 test('POST /api/contact rechaza el cuerpo vacío', async () => {
   const res = await post({})
   assert.equal(res.status, 400)
