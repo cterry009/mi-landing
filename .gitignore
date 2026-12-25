@@ -14,3 +14,9 @@ PROYECTO*.md
 .claude/launch.json
 .claude/settings.local.json
 _launched.log
+
+# Archivos personales / de automatización: nunca se publican (regla de Cristo)
+bitacora*
+estado*.json
+notas-privadas/
+datos-calendario/
