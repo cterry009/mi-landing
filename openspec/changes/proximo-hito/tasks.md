@@ -7,7 +7,7 @@
 > en `App.jsx` (constante `PROJECTS`), y "CI en verde" no es verificable en local; se reformularon esas tareas.
 
 ## Tareas
-- [ ] Extraer la validación de email a `backend/src/validate.js` (CommonJS, exporta `isValidEmail`) y `frontend/src/lib/validate.js` (ESM, misma expresión regular); usarla en `POST /api/contact` (`backend/src/app.js`) y en `handleSubmit` de `frontend/src/App.jsx` (antes del fetch y en modo demo)
+- [x] Extraer la validación de email a `backend/src/validate.js` (CommonJS, exporta `isValidEmail`) y `frontend/src/lib/validate.js` (ESM, misma expresión regular); usarla en `POST /api/contact` (`backend/src/app.js`) y en `handleSubmit` de `frontend/src/App.jsx` (antes del fetch y en modo demo)
       Criterio: `cd backend && npm test` incluye casos válido, inválido (`a@`, `sin-arroba`) y vacío para `isValidEmail` y para `POST /api/contact` (201/400) y pasa; `cd frontend && npm run lint && npm run build` termina sin errores; `grep -n "includes('@')" frontend/src/App.jsx backend/src/app.js` no devuelve nada
 - [ ] Mostrar aviso visible en modo demo: con `VITE_DEMO=true`, tras enviar el formulario se ve el texto "Modo demo: no se envió nada" y no se hace fetch
       Criterio: `cd frontend && VITE_DEMO=true npm run build` pasa y `grep -r "no se envió nada" dist/` encuentra el texto; `npm run lint` sin errores
