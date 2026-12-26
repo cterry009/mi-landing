@@ -4,6 +4,7 @@ dist/
 .env.*
 !.env.example
 *.log
+backend/data/
 
 # Archivos de agentes (datos personales; regla de Cristo 2026-12-09)
 AGENTS.md
